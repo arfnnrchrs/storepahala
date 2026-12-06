@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="id" class="h-100">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Masuk - STOREPAHALA</title>
+    <link rel="shortcut icon" href="assets/img/favicon.ico" type="image/x-icon">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.2/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/app.css">
+    <script src="assets/js/api.js"></script>
+</head>
+
+<body>
+    <div class="sp-login-shell">
+        <div class="sp-login-art">
+            <div class="sp-login-art-content">
+                <span class="abt-eyebrow">STOREPAHALA</span>
+                <h2>Tunjukin gaya lo.</h2>
+                <p class="mb-0" style="color: rgba(255,255,255,.72);">Koleksi fashion kekinian, dikelola dengan sistem yang rapi.</p>
+            </div>
+        </div>
+
+        <div class="sp-login-panel">
+            <div class="sp-login-card">
+                <div class="text-center mb-4">
+                    <img src="assets/img/logo.svg" alt="STOREPAHALA" style="width:64px;height:64px;object-fit:contain;" class="mb-3">
+                    <h1 class="h3 fw-bold mb-1">Masuk</h1>
+                    <p class="text-muted small mb-0">Silakan login untuk mengakses website STOREPAHALA.</p>
+                </div>
+
+                <div id="spAlert" class="alert alert-danger d-none" role="alert"></div>
+
+                <form id="spLoginForm">
+                    <div class="mb-3">
+                        <label for="spUsername" class="form-label small fw-semibold">Username</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-dark border-dark text-white"><i class="bi bi-person"></i></span>
+                            <input type="text" class="form-control" id="spUsername" name="username" placeholder="Masukkan username" autocomplete="username" required autofocus>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="spPassword" class="form-label small fw-semibold">Password</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-dark border-dark text-white"><i class="bi bi-lock"></i></span>
+                            <input type="password" class="form-control" id="spPassword" name="password" placeholder="Masukkan password" autocomplete="current-password" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn sp-login-btn w-100 py-2" id="spLoginButton">
+                        <span id="spLoginText">Login</span>
+                        <span id="spLoginSpinner" class="spinner-border spinner-border-sm ms-2 d-none" role="status" aria-hidden="true"></span>
+                    </button>
+                </form>
+
+                <p class="text-center text-muted small mt-4 mb-0">Akun demo: <strong>admin</strong> / <strong>agung123</strong></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            var form = document.getElementById("spLoginForm");
+            var alertBox = document.getElementById("spAlert");
+            var button = document.getElementById("spLoginButton");
+            var text = document.getElementById("spLoginText");
+            var spinner = document.getElementById("spLoginSpinner");
+
+            function showError(message) {
+                alertBox.textContent = message;
+                alertBox.classList.remove("d-none");
+            }
+
+            if (window.SPApi.isLoggedIn()) {
+                window.SPApi.getMe()
+                    .then(function () {
+                        window.location.href = "index.html";
+                    })
+                    .catch(function () {
+                        window.SPApi.clearToken();
+                    });
+            }
+
+            form.addEventListener("submit", function (event) {
+                event.preventDefault();
+                alertBox.classList.add("d-none");
+
+                var username = document.getElementById("spUsername").value.trim();
+                var password = document.getElementById("spPassword").value;
+
+                if (!username || !password) {
+                    showError("Username dan password wajib diisi.");
+                    return;
+                }
+
+                button.disabled = true;
+                text.textContent = "Memproses...";
+                spinner.classList.remove("d-none");
+
+                window.SPApi.login(username, password)
+                    .then(function () {
+                        window.location.href = "index.html";
+                    })
+                    .catch(function (error) {
+                        showError(error.message || "Login gagal, periksa username dan password.");
+                        button.disabled = false;
+                        text.textContent = "Login";
+                        spinner.classList.add("d-none");
+                    });
+            });
+        })();
+    </script>
+</body>
+
+</html>
