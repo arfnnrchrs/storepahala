@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="id" class="h-100">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin - STOREPAHALA</title>
+    <link rel="shortcut icon" href="assets/img/favicon.ico" type="image/x-icon">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.2/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/app.css">
+    <script src="assets/js/api.js"></script>
+    <script>
+        window.SPApi.requireLogin();
+    </script>
+</head>
+
+<body class="sp-admin">
+    <div class="sp-admin-layout">
+        <aside class="sp-admin-sidebar">
+            <a class="sp-admin-brand" href="index.html"><i class="bi bi-bag"></i> STOREPAHALA</a>
+            <nav class="sp-admin-nav">
+                <a href="#overview" class="active"><i class="bi bi-grid-1x2"></i> Ringkasan</a>
+                <a href="#products"><i class="bi bi-box-seam"></i> Produk</a>
+                <a href="#product-orders"><i class="bi bi-cart-check"></i> Order Produk</a>
+                <a href="#service-orders"><i class="bi bi-calendar-check"></i> Order Layanan</a>
+                <a href="index.html"><i class="bi bi-shop"></i> Lihat Toko</a>
+            </nav>
+            <button type="button" class="btn sp-login-btn w-100 mt-4" id="spLogout"><i class="bi bi-box-arrow-right"></i> Keluar</button>
+        </aside>
+
+        <main class="sp-admin-main">
+            <div class="sp-admin-topbar">
+                <div>
+                    <h1>Dashboard Admin</h1>
+                    <p id="spAdminInfo">Memverifikasi sesi...</p>
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                    <button type="button" class="btn btn-outline-light btn-sm" id="spRefresh"><i class="bi bi-arrow-clockwise"></i> Refresh</button>
+                    <button type="button" class="btn sp-login-btn btn-sm" id="spTambah"><i class="bi bi-plus-lg"></i> Tambah Produk</button>
+                </div>
+            </div>
+
+            <div id="spAlert" class="alert d-none" role="alert"></div>
+
+            <section id="overview">
+                <div class="row g-3">
+                    <div class="col-6 col-xl-3">
+                        <div class="sp-stat-card"><span>Total Produk</span><strong id="spStatProducts">0</strong></div>
+                    </div>
+                    <div class="col-6 col-xl-3">
+                        <div class="sp-stat-card"><span>Total Stok</span><strong id="spStatStock">0</strong></div>
+                    </div>
+                    <div class="col-6 col-xl-3">
+                        <div class="sp-stat-card"><span>Stok Menipis</span><strong id="spStatLow">0</strong></div>
+                    </div>
+                    <div class="col-6 col-xl-3">
+                        <div class="sp-stat-card"><span>Status API</span><strong id="spStatApi">-</strong></div>
+                    </div>
+                    <div class="col-6 col-xl-3">
+                        <div class="sp-stat-card"><span>Order Produk</span><strong id="spStatProductOrders">0</strong></div>
+                    </div>
+                    <div class="col-6 col-xl-3">
+                        <div class="sp-stat-card"><span>Order Layanan</span><strong id="spStatServiceOrders">0</strong></div>
+                    </div>
+                    <div class="col-6 col-xl-3">
+                        <div class="sp-stat-card"><span>Menunggu Proses</span><strong id="spStatPending">0</strong></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="products" class="mt-4">
+                <div class="sp-admin-panel">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+                        <h5 class="mb-0"><i class="bi bi-box-seam me-2" style="color:var(--sp-gold);"></i>Data Produk</h5>
+                        <input type="search" class="form-control sp-admin-form" id="spSearchProducts" placeholder="Cari produk..." style="max-width:260px;">
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table sp-admin-table align-middle mb-0">
+                            <thead>
+                                <tr><th>ID</th><th>Nama</th><th>Deskripsi</th><th>Stok</th><th>Harga</th><th class="text-end">Aksi</th></tr>
+                            </thead>
+                            <tbody id="spTableBody"><tr><td colspan="6" class="text-center text-muted py-4">Memuat data...</td></tr></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="product-orders" class="mt-4">
+                <div class="sp-admin-panel">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+                        <h5 class="mb-0"><i class="bi bi-cart-check me-2" style="color:var(--sp-gold);"></i>Order Produk</h5>
+                        <input type="search" class="form-control sp-admin-form" id="spSearchProductOrders" placeholder="Cari order..." style="max-width:260px;">
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table sp-admin-table align-middle mb-0">
+                            <thead>
+                                <tr><th>ID</th><th>Produk</th><th>Qty</th><th>Total</th><th>Status</th><th>Waktu</th><th class="text-end">Aksi</th></tr>
+                            </thead>
+                            <tbody id="spProductOrderBody"><tr><td colspan="7" class="text-center text-muted py-4">Memuat data...</td></tr></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="service-orders" class="mt-4 mb-5">
+                <div class="sp-admin-panel">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+                        <h5 class="mb-0"><i class="bi bi-calendar-check me-2" style="color:var(--sp-gold);"></i>Order Layanan</h5>
+                        <input type="search" class="form-control sp-admin-form" id="spSearchServiceOrders" placeholder="Cari order..." style="max-width:260px;">
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table sp-admin-table align-middle mb-0">
+                            <thead>
+                                <tr><th>ID</th><th>Layanan</th><th>Pemesan</th><th>Catatan</th><th>Status</th><th>Waktu</th><th class="text-end">Aksi</th></tr>
+                            </thead>
+                            <tbody id="spServiceOrderBody"><tr><td colspan="7" class="text-center text-muted py-4">Memuat data...</td></tr></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="modal fade sp-admin-modal" id="spItemModal" tabindex="-1" aria-labelledby="spModalTitle" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="spModalTitle">Tambah Produk</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                </div>
+                <form id="spItemForm" class="sp-admin-form">
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label" for="spName">Nama Produk</label>
+                            <input type="text" class="form-control" id="spName" maxlength="120" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="spDescription">Deskripsi</label>
+                            <input type="text" class="form-control" id="spDescription" maxlength="255">
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-sm-6">
+                                <label class="form-label" for="spUmur">Stok</label>
+                                <input type="number" class="form-control" id="spUmur" min="0" value="0" required>
+                            </div>
+                            <div class="col-sm-6">
+                                <label class="form-label" for="spPrice">Harga (Rp)</label>
+                                <input type="number" class="form-control" id="spPrice" min="0" step="1000" value="0" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn sp-login-btn" id="spSave">Simpan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        (function () {
+            window.SPApi.requireSession().then(function (user) {
+                if (!user) return;
+                init(user);
+            });
+
+            function init(user) {
+                var state = { items: [], productOrders: [], serviceOrders: [], nextId: 1, editingId: null };
+                var alertBox = document.getElementById("spAlert");
+                var modal = new bootstrap.Modal(document.getElementById("spItemModal"));
+                var form = document.getElementById("spItemForm");
+                var saveButton = document.getElementById("spSave");
+                var statuses = ["pending", "diproses", "selesai", "batal"];
+
+                document.getElementById("spAdminInfo").textContent = "Login sebagai " + user.username + " (" + user.role + ")";
+
+                function escapeHtml(value) {
+                    return String(value == null ? "" : value)
+                        .replace(/&/g, "&amp;")
+                        .replace(/</g, "&lt;")
+                        .replace(/>/g, "&gt;")
+                        .replace(/"/g, "&quot;")
+                        .replace(/'/g, "&#039;");
+                }
+
+                function formatPrice(value) {
+                    return "Rp " + (Number(value) || 0).toLocaleString("id-ID");
+                }
+
+                function formatDate(value) {
+                    var date = new Date(value);
+                    if (isNaN(date.getTime())) return "-";
+                    return date.toLocaleString("id-ID");
+                }
+
+                function showAlert(message, success) {
+                    alertBox.textContent = message;
+                    alertBox.className = "alert " + (success ? "alert-success" : "alert-danger");
+                    alertBox.classList.remove("d-none");
+                    window.setTimeout(function () {
+                        alertBox.classList.add("d-none");
+                    }, 5000);
+                }
+
+                function badge(text, type) {
+                    return '<span class="badge rounded-pill sp-badge-' + type + '">' + escapeHtml(text) + '</span>';
+                }
+
+                function statusBadge(status) {
+                    var map = { pending: "warn", diproses: "info", selesai: "ok", batal: "danger" };
+                    return badge(status || "pending", map[status] || "warn");
+                }
+
+                function stockBadge(value) {
+                    var stock = Number(value) || 0;
+                    if (stock <= 0) return badge("Habis", "danger");
+                    if (stock < 10) return badge("Menipis", "warn");
+                    return badge("Tersedia", "ok");
+                }
+
+                function options(selected) {
+                    return statuses.map(function (status) {
+                        return '<option value="' + status + '"' + (status === selected ? " selected" : "") + '>' + status + '</option>';
+                    }).join("");
+                }
+
+                function loadingRow(colspan) {
+                    return '<tr><td colspan="' + colspan + '" class="text-center text-muted py-4">Memuat data...</td></tr>';
+                }
+
+                function emptyRow(colspan, message) {
+                    return '<tr><td colspan="' + colspan + '" class="text-center text-muted py-4">' + escapeHtml(message) + '</td></tr>';
+                }
+
+                function errorMessage(error) {
+                    return error && error.message ? error.message : "Terjadi kesalahan.";
+                }
+
+                function renderProducts() {
+                    var query = document.getElementById("spSearchProducts").value.toLowerCase().trim();
+                    var rows = state.items.filter(function (item) {
+                        return (String(item.name || "") + " " + String(item.description || "")).toLowerCase().indexOf(query) !== -1;
+                    });
+
+                    if (!rows.length) {
+                        document.getElementById("spTableBody").innerHTML = emptyRow(6, state.items.length ? "Tidak ada produk cocok." : "Belum ada produk.");
+                        return;
+                    }
+
+                    document.getElementById("spTableBody").innerHTML = rows.map(function (item) {
+                        var id = Number(item.item_id);
+                        return '<tr>' +
+                            '<td>#' + id + '</td>' +
+                            '<td class="fw-semibold">' + escapeHtml(item.name) + '</td>' +
+                            '<td class="text-muted">' + escapeHtml(item.description || "-") + '</td>' +
+                            '<td>' + stockBadge(item.Umur) + ' <span class="text-muted small">' + (Number(item.Umur) || 0) + '</span></td>' +
+                            '<td class="fw-semibold">' + formatPrice(item.price) + '</td>' +
+                            '<td class="text-end">' +
+                                '<button type="button" class="btn btn-sm btn-outline-light sp-edit me-1" data-id="' + id + '"><i class="bi bi-pencil"></i></button>' +
+                                '<button type="button" class="btn btn-sm btn-outline-danger sp-delete" data-id="' + id + '"><i class="bi bi-trash"></i></button>' +
+                            '</td>' +
+                        '</tr>';
+                    }).join("");
+                }
+
+                function renderProductOrders() {
+                    var query = document.getElementById("spSearchProductOrders").value.toLowerCase().trim();
+                    var names = {};
+                    state.items.forEach(function (item) { names[Number(item.item_id)] = item.name; });
+                    var rows = state.productOrders.filter(function (order) {
+                        var text = names[order.item_id] + " " + order.status + " " + order.id;
+                        return text.toLowerCase().indexOf(query) !== -1;
+                    });
+
+                    if (!rows.length) {
+                        document.getElementById("spProductOrderBody").innerHTML = emptyRow(7, state.productOrders.length ? "Tidak ada order cocok." : "Belum ada order produk.");
+                        return;
+                    }
+
+                    document.getElementById("spProductOrderBody").innerHTML = rows.map(function (order) {
+                        var total = (Number(order.qty) || 0) * (Number(order.price) || 0);
+                        return '<tr>' +
+                            '<td>#' + order.id + '</td>' +
+                            '<td>' + escapeHtml(names[order.item_id] || "Produk #" + order.item_id) + '</td>' +
+                            '<td><input type="number" class="form-control form-control-sm sp-admin-form sp-order-qty" min="1" value="' + Number(order.qty) + '" data-id="' + order.id + '" style="width:80px;"></td>' +
+                            '<td class="fw-semibold">' + formatPrice(total) + '</td>' +
+                            '<td>' + statusBadge(order.status) + '</td>' +
+                            '<td class="text-muted small">' + formatDate(order.created_at) + '</td>' +
+                            '<td class="text-end">' +
+                                '<select class="form-select form-select-sm sp-admin-form sp-order-status d-inline-block w-auto me-1" data-id="' + order.id + '">' + options(order.status) + '</select>' +
+                                '<button type="button" class="btn btn-sm btn-outline-light sp-order-save me-1" data-id="' + order.id + '"><i class="bi bi-check2"></i></button>' +
+                                '<button type="button" class="btn btn-sm btn-outline-danger sp-order-delete" data-id="' + order.id + '"><i class="bi bi-trash"></i></button>' +
+                            '</td>' +
+                        '</tr>';
+                    }).join("");
+                }
+
+                function renderServiceOrders() {
+                    var query = document.getElementById("spSearchServiceOrders").value.toLowerCase().trim();
+                    var rows = state.serviceOrders.filter(function (order) {
+                        var text = order.service_type + " " + order.customer_name + " " + order.status + " " + order.id;
+                        return text.toLowerCase().indexOf(query) !== -1;
+                    });
+
+                    if (!rows.length) {
+                        document.getElementById("spServiceOrderBody").innerHTML = emptyRow(7, state.serviceOrders.length ? "Tidak ada order cocok." : "Belum ada order layanan.");
+                        return;
+                    }
+
+                    document.getElementById("spServiceOrderBody").innerHTML = rows.map(function (order) {
+                        return '<tr>' +
+                            '<td>#' + order.id + '</td>' +
+                            '<td>' + escapeHtml(order.service_type) + '</td>' +
+                            '<td class="fw-semibold">' + escapeHtml(order.customer_name) + '</td>' +
+                            '<td class="text-muted">' + escapeHtml(order.notes || "-") + '</td>' +
+                            '<td>' + statusBadge(order.status) + '</td>' +
+                            '<td class="text-muted small">' + formatDate(order.created_at) + '</td>' +
+                            '<td class="text-end">' +
+                                '<select class="form-select form-select-sm sp-admin-form sp-service-status d-inline-block w-auto me-1" data-id="' + order.id + '">' + options(order.status) + '</select>' +
+                                '<button type="button" class="btn btn-sm btn-outline-light sp-service-save me-1" data-id="' + order.id + '"><i class="bi bi-check2"></i></button>' +
+                                '<button type="button" class="btn btn-sm btn-outline-danger sp-service-delete" data-id="' + order.id + '"><i class="bi bi-trash"></i></button>' +
+                            '</td>' +
+                        '</tr>';
+                    }).join("");
+                }
+
+                function renderStats() {
+                    var stock = state.items.reduce(function (sum, item) { return sum + (Number(item.Umur) || 0); }, 0);
+                    var low = state.items.filter(function (item) { return (Number(item.Umur) || 0) < 10; }).length;
+                    var pending = state.productOrders.concat(state.serviceOrders).filter(function (order) { return order.status === "pending"; }).length;
+                    document.getElementById("spStatProducts").textContent = state.items.length;
+                    document.getElementById("spStatStock").textContent = stock;
+                    document.getElementById("spStatLow").textContent = low;
+                    document.getElementById("spStatProductOrders").textContent = state.productOrders.length;
+                    document.getElementById("spStatServiceOrders").textContent = state.serviceOrders.length;
+                    document.getElementById("spStatPending").textContent = pending;
+                }
+
+                function loadAll() {
+                    document.getElementById("spTableBody").innerHTML = loadingRow(6);
+                    document.getElementById("spProductOrderBody").innerHTML = loadingRow(7);
+                    document.getElementById("spServiceOrderBody").innerHTML = loadingRow(7);
+
+                    return Promise.all([
+                        window.SPApi.getItems(),
+                        window.SPApi.getProductOrders(),
+                        window.SPApi.getServiceOrders()
+                    ]).then(function (results) {
+                        state.items = results[0].items || [];
+                        state.productOrders = results[1].orders || [];
+                        state.serviceOrders = results[2].orders || [];
+                        state.nextId = state.items.reduce(function (max, item) {
+                            return Math.max(max, Number(item.item_id) || 0);
+                        }, 0) + 1;
+                        renderStats();
+                        renderProducts();
+                        renderProductOrders();
+                        renderServiceOrders();
+                    }).catch(function (error) {
+                        var message = errorMessage(error);
+                        document.getElementById("spTableBody").innerHTML = emptyRow(6, "Gagal memuat: " + message);
+                        document.getElementById("spProductOrderBody").innerHTML = emptyRow(7, "Gagal memuat: " + message);
+                        document.getElementById("spServiceOrderBody").innerHTML = emptyRow(7, "Gagal memuat: " + message);
+                        showAlert(message, false);
+                    });
+                }
+
+                function checkApi() {
+                    var element = document.getElementById("spStatApi");
+                    element.textContent = "Cek...";
+                    window.SPApi.getHealth()
+                        .then(function () { element.textContent = "Terhubung"; })
+                        .catch(function () { element.textContent = "Gagal"; });
+                }
+
+                function formData() {
+                    return {
+                        name: document.getElementById("spName").value.trim(),
+                        description: document.getElementById("spDescription").value.trim(),
+                        Umur: Number(document.getElementById("spUmur").value) || 0,
+                        price: Number(document.getElementById("spPrice").value) || 0
+                    };
+                }
+
+                function createWithRetry(payload) {
+                    var attempts = 0;
+                    function attempt() {
+                        return window.SPApi.createItem(state.nextId, payload).catch(function (error) {
+                            if (error.status === 409 && attempts < 2) {
+                                attempts++;
+                                return window.SPApi.getItems().then(function (data) {
+                                    state.nextId = (data.items || []).reduce(function (max, item) {
+                                        return Math.max(max, Number(item.item_id) || 0);
+                                    }, 0) + 1;
+                                    return attempt();
+                                });
+                            }
+                            throw error;
+                        });
+                    }
+                    return attempt();
+                }
+
+                document.querySelectorAll(".sp-admin-nav a[href^='#']").forEach(function (link) {
+                    link.addEventListener("click", function () {
+                        document.querySelectorAll(".sp-admin-nav a").forEach(function (item) { item.classList.remove("active"); });
+                        link.classList.add("active");
+                    });
+                });
+
+                document.getElementById("spSearchProducts").addEventListener("input", renderProducts);
+                document.getElementById("spSearchProductOrders").addEventListener("input", renderProductOrders);
+                document.getElementById("spSearchServiceOrders").addEventListener("input", renderServiceOrders);
+
+                document.getElementById("spRefresh").addEventListener("click", function () {
+                    loadAll().then(checkApi);
+                });
+
+                document.getElementById("spTambah").addEventListener("click", function () {
+                    state.editingId = null;
+                    form.reset();
+                    document.getElementById("spUmur").value = 0;
+                    document.getElementById("spPrice").value = 0;
+                    document.getElementById("spModalTitle").textContent = "Tambah Produk";
+                    saveButton.textContent = "Simpan";
+                    modal.show();
+                });
+
+                document.getElementById("spTableBody").addEventListener("click", function (event) {
+                    var editButton = event.target.closest(".sp-edit");
+                    var deleteButton = event.target.closest(".sp-delete");
+                    if (editButton) {
+                        var id = Number(editButton.getAttribute("data-id"));
+                        var item = state.items.find(function (entry) { return Number(entry.item_id) === id; });
+                        if (!item) return;
+                        state.editingId = id;
+                        document.getElementById("spName").value = item.name || "";
+                        document.getElementById("spDescription").value = item.description || "";
+                        document.getElementById("spUmur").value = Number(item.Umur) || 0;
+                        document.getElementById("spPrice").value = Number(item.price) || 0;
+                        document.getElementById("spModalTitle").textContent = "Ubah Produk #" + id;
+                        saveButton.textContent = "Simpan Perubahan";
+                        modal.show();
+                    }
+                    if (deleteButton) {
+                        var deleteId = Number(deleteButton.getAttribute("data-id"));
+                        if (!window.confirm("Hapus produk #" + deleteId + "?")) return;
+                        window.SPApi.deleteItem(deleteId)
+                            .then(function () {
+                                showAlert("Produk berhasil dihapus.", true);
+                                return loadAll();
+                            })
+                            .catch(function (error) { showAlert(errorMessage(error), false); });
+                    }
+                });
+
+                form.addEventListener("submit", function (event) {
+                    event.preventDefault();
+                    var payload = formData();
+                    if (!payload.name) {
+                        showAlert("Nama produk wajib diisi.", false);
+                        return;
+                    }
+                    if (payload.Umur < 0 || payload.price < 0) {
+                        showAlert("Stok dan harga tidak boleh negatif.", false);
+                        return;
+                    }
+                    saveButton.disabled = true;
+                    var promise = state.editingId === null
+                        ? createWithRetry(payload)
+                        : window.SPApi.updateItem(state.editingId, payload);
+                    promise
+                        .then(function () {
+                            modal.hide();
+                            showAlert(state.editingId === null ? "Produk berhasil ditambah." : "Produk berhasil diubah.", true);
+                            return loadAll();
+                        })
+                        .catch(function (error) { showAlert(errorMessage(error), false); })
+                        .then(function () { saveButton.disabled = false; });
+                });
+
+                document.getElementById("spProductOrderBody").addEventListener("click", function (event) {
+                    var saveButtonEl = event.target.closest(".sp-order-save");
+                    var deleteButtonEl = event.target.closest(".sp-order-delete");
+                    if (saveButtonEl) {
+                        var id = Number(saveButtonEl.getAttribute("data-id"));
+                        var row = saveButtonEl.closest("tr");
+                        var qty = Number(row.querySelector(".sp-order-qty").value);
+                        var status = row.querySelector(".sp-order-status").value;
+                        if (!Number.isInteger(qty) || qty < 1) {
+                            showAlert("Jumlah order harus minimal 1.", false);
+                            return;
+                        }
+                        window.SPApi.updateProductOrder(id, { qty: qty, status: status })
+                            .then(function () { showAlert("Order produk berhasil diperbarui.", true); return loadAll(); })
+                            .catch(function (error) { showAlert(errorMessage(error), false); });
+                    }
+                    if (deleteButtonEl) {
+                        var deleteId = Number(deleteButtonEl.getAttribute("data-id"));
+                        if (!window.confirm("Hapus order produk #" + deleteId + "?")) return;
+                        window.SPApi.deleteProductOrder(deleteId)
+                            .then(function () { showAlert("Order produk berhasil dihapus.", true); return loadAll(); })
+                            .catch(function (error) { showAlert(errorMessage(error), false); });
+                    }
+                });
+
+                document.getElementById("spServiceOrderBody").addEventListener("click", function (event) {
+                    var saveButtonEl = event.target.closest(".sp-service-save");
+                    var deleteButtonEl = event.target.closest(".sp-service-delete");
+                    if (saveButtonEl) {
+                        var id = Number(saveButtonEl.getAttribute("data-id"));
+                        var status = saveButtonEl.closest("tr").querySelector(".sp-service-status").value;
+                        window.SPApi.updateServiceOrder(id, { status: status })
+                            .then(function () { showAlert("Order layanan berhasil diperbarui.", true); return loadAll(); })
+                            .catch(function (error) { showAlert(errorMessage(error), false); });
+                    }
+                    if (deleteButtonEl) {
+                        var deleteId = Number(deleteButtonEl.getAttribute("data-id"));
+                        if (!window.confirm("Hapus order layanan #" + deleteId + "?")) return;
+                        window.SPApi.deleteServiceOrder(deleteId)
+                            .then(function () { showAlert("Order layanan berhasil dihapus.", true); return loadAll(); })
+                            .catch(function (error) { showAlert(errorMessage(error), false); });
+                    }
+                });
+
+                document.getElementById("spLogout").addEventListener("click", function () {
+                    window.SPApi.logout();
+                    window.location.href = "login.html";
+                });
+
+                loadAll().then(checkApi);
+            }
+        })();
+    </script>
+</body>
+
+</html>

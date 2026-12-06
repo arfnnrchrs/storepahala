@@ -1,0 +1,793 @@
+<!doctype html>
+<html lang="id" class="h-100">
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="STOREPAHALA - OOTD anak muda zaman sekarang. Streetwear kece, bahan premium, dan gaya yang bikin auto pede. Cek koleksinya, yuk!">
+    <meta name="author" content="STOREPAHALA">
+
+    <!-- Title -->
+    <title>STOREPAHALA - Fashion Store Kekinian</title>
+
+    <!-- Favicon icon -->
+    <link rel="shortcut icon" href="assets/img/favicon.ico" type="image/x-icon">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.2/font/bootstrap-icons.css">
+
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css?family=Raleway:100,200,300,400,500,600,700,800,900&amp;display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&amp;family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&amp;display=swap" rel="stylesheet">
+
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/home.css">
+    <link rel="stylesheet" href="assets/css/about.css">
+    <link rel="stylesheet" href="assets/css/app.css">
+    <script src="assets/js/api.js"></script>
+    <script>
+        window.SPApi.requireLogin();
+    </script>
+</head>
+
+<body id="home" class="d-flex flex-column h-100">
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top sp-navbar" id="spNavbar">
+        <div class="container">
+            <!-- Brand -->
+            <a class="navbar-brand" href="#home">STOREPAHALA</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse py-3 py-lg-1" id="navbarSupportedContent">
+                <!-- Menu -->
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link mx-3 active" href="#home">Beranda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link mx-3" href="#services">Layanan</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link mx-3" href="#about">Tentang Kita</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link mx-3" href="#portfolio">Portofolio</a>
+                    </li>
+                </ul>
+                <!-- Actions -->
+                <div class="sp-nav-actions d-flex align-items-center gap-2">
+                    <span class="small text-muted d-none d-lg-inline" id="spUserInfo"></span>
+                    <a href="admin.html" class="btn btn-sm btn-outline-light"><i class="bi bi-speedometer2"></i> Admin</a>
+                    <button type="button" class="btn btn-sm btn-light" id="spLogout"><i class="bi bi-box-arrow-right"></i> Keluar</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-shrink-0">
+        <div class="container pt-5 mt-4">
+            <div id="spStoreAlert" class="alert d-none" role="alert"></div>
+        </div>
+
+        <!-- Heroes -->
+        <section class="sp-hero">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 sp-hero-content">
+                        <h1 class="sp-hero-title">
+                            <span class="sp-mask"><span class="sp-line">Tunjukin</span></span>
+                            <span class="sp-mask"><span class="sp-line">Gaya Lo.</span></span>
+                            <span class="sp-mask"><span class="sp-line is-serif">Tulis Cerita Lo.</span></span>
+                        </h1>
+                        <p class="sp-hero-desc">Bingung mau pake apa? Tenang, koleksi kece STOREPAHALA bikin lo auto pede tiap hari. Santai aja, gaya tetap ngejreng.</p>
+                        <div class="sp-hero-actions">
+                            <a href="#featured" class="sp-btn sp-btn-light">Beli Yok <span class="sp-btn-arrow"><i class="bi bi-arrow-right"></i></span></a>
+                            <a href="#portfolio" class="sp-btn sp-btn-ghost">Lihat Koleksi</a>
+                        </div>
+                        <div class="sp-scroll-hint"><span>Scroll Yuk</span><span class="sp-scroll-line"></span></div>
+                    </div>
+                    <div class="col-lg-6 sp-hero-media">
+                        <div class="sp-media-frame">
+                            <img src="assets/img/hero-pahala.jpg" class="sp-hero-img" alt="Model fashion STOREPAHALA" loading="eager">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Collection -->
+        <section id="featured" class="sp-featured">
+            <div class="container">
+                <div class="sp-section-head">
+                    <div>
+                        <span class="sp-eyebrow"><span class="sp-eyebrow-dot"></span>Koleksi Andalan</span>
+                        <h2 class="sp-section-title">Item yang <em>Bikin</em> Lo Beda</h2>
+                    </div>
+                    <a href="#portfolio" class="sp-link-all">Lihat Semua <span><i class="bi bi-arrow-up-right"></i></span></a>
+                </div>
+                <div class="row g-4 sp-product-grid" id="spProductGrid">
+                    <div class="col-6 col-lg-3 sp-product">
+                        <div class="sp-product-link">
+                            <div class="sp-product-media">
+                                <img src="assets/img/collection-1.jpg" alt="Kaos Putih OOTD Clean" loading="lazy">
+                                <span class="sp-product-hover"><i class="bi bi-arrow-up-right"></i></span>
+                            </div>
+                            <div class="sp-product-info">
+                                <span class="sp-product-cat">Wajib Ada di Lemari</span>
+                                <h3 class="sp-product-name">Kaos Putih OOTD Clean</h3>
+                                <span class="sp-product-price">Rp 499.000</span>
+                                <button type="button" class="btn btn-sm btn-dark sp-product-order sp-order-btn" data-id="1" data-name="Kaos Putih OOTD Clean">Pesan</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-3 sp-product">
+                        <div class="sp-product-link">
+                            <div class="sp-product-media">
+                                <img src="assets/img/collection-2.jpg" alt="Kaos Coklat Boxy Fit" loading="lazy">
+                                <span class="sp-product-hover"><i class="bi bi-arrow-up-right"></i></span>
+                            </div>
+                            <div class="sp-product-info">
+                                <span class="sp-product-cat">Oversize Vibes</span>
+                                <h3 class="sp-product-name">Kaos Coklat Boxy Fit</h3>
+                                <span class="sp-product-price">Rp 299.000</span>
+                                <button type="button" class="btn btn-sm btn-dark sp-product-order sp-order-btn" data-id="2" data-name="Kaos Coklat Boxy Fit">Pesan</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-3 sp-product">
+                        <div class="sp-product-link">
+                            <div class="sp-product-media">
+                                <img src="assets/img/collection-3.jpg" alt="Kaos Hitam Aesthetic Fit" loading="lazy">
+                                <span class="sp-product-hover"><i class="bi bi-arrow-up-right"></i></span>
+                            </div>
+                            <div class="sp-product-info">
+                                <span class="sp-product-cat">Street Drip</span>
+                                <h3 class="sp-product-name">Kaos Hitam Aesthetic Fit</h3>
+                                <span class="sp-product-price">Rp 349.000</span>
+                                <button type="button" class="btn btn-sm btn-dark sp-product-order sp-order-btn" data-id="3" data-name="Kaos Hitam Aesthetic Fit">Pesan</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-3 sp-product">
+                        <div class="sp-product-link">
+                            <div class="sp-product-media">
+                                <img src="assets/img/collection-4.jpg" alt="Jaket Hitam Layering King" loading="lazy">
+                                <span class="sp-product-hover"><i class="bi bi-arrow-up-right"></i></span>
+                            </div>
+                            <div class="sp-product-info">
+                                <span class="sp-product-cat">Outer Pelapis</span>
+                                <h3 class="sp-product-name">Jaket Hitam Layering King</h3>
+                                <span class="sp-product-price">Rp 249.000</span>
+                                <button type="button" class="btn btn-sm btn-dark sp-product-order sp-order-btn" data-id="4" data-name="Jaket Hitam Layering King">Pesan</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services -->
+        <section id="services" class="services-parallax">
+            <span class="svc-watermark" aria-hidden="true">Atelier</span>
+
+            <div class="container position-relative">
+                <div class="row mb-5 pb-lg-4">
+                    <div class="col-lg-7">
+                        <span class="svc-eyebrow">Atelier &amp; Koleksi</span>
+                        <h2 class="svc-heading"><em>Layanan</em> Kami</h2>
+                    </div>
+                    <div class="col-lg-5 d-flex align-items-end">
+                        <p class="svc-intro">Siluet abadi, bahan yang jujur, dan pengerjaan yang teliti. Setiap busana dibuat dengan penuh pertimbangan, dari sketsa pertama hingga jahitan terakhir.</p>
+                    </div>
+                </div>
+
+                <div class="row g-4 g-lg-5">
+                    <div class="col-md-4">
+                        <article class="svc-item">
+                            <span class="svc-num">01</span>
+                            <h3 class="svc-title">View Collection</h3>
+                            <p class="svc-text">Koleksi tren berisi busana esensial yang elegan. Potongan bersih dan bahan pilihan, siap melengkapi keseharian Anda.</p>
+                            <a href="#portfolio" class="svc-link">Lihat Koleksi <i class="bi bi-arrow-right"></i></a>
+                        </article>
+                    </div>
+                    <div class="col-md-4">
+                        <article class="svc-item">
+                            <span class="svc-num">02</span>
+                            <h3 class="svc-title">Book a Fitting</h3>
+                            <p class="svc-text">Busana dipotong dan dijahit sesuai ukuran tubuh Anda. Pilih kain, tentukan setiap detail, dan nikmati potongan yang dibuat khusus untuk Anda.</p>
+                            <button type="button" class="svc-link sp-service-btn" data-service="Fitting">Jadwalkan Fitting <i class="bi bi-arrow-right"></i></button>
+                        </article>
+                    </div>
+                    <div class="col-md-4">
+                        <article class="svc-item">
+                            <span class="svc-num">03</span>
+                            <h3 class="svc-title">Make an Appointment</h3>
+                            <p class="svc-text">Sesi pribadi untuk membangun lemari pakaian yang mencerminkan diri Anda, mulai dari busana utama hingga tampilan lengkap untuk setiap acara.</p>
+                            <button type="button" class="svc-link sp-service-btn" data-service="Appointment">Buat Janji Temu <i class="bi bi-arrow-right"></i></button>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- About -->
+
+        <!-- Portfolio -->
+        <section id="portfolio" class="pf">
+            <style>
+                @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
+
+                /* ===== Portofolio (tema hitam): halaman porto, galeri, deskripsi proyek ===== */
+                .pf {
+                    --pf-bg: #0b0b0c;
+                    --pf-text: #f4f0e8;
+                    --pf-muted: #a39d92;
+                    --pf-line: rgba(244, 240, 232, .16);
+                    --pf-accent: #d9c7a3;
+                    position: relative;
+                    overflow: hidden;
+                    padding: 6rem 0;
+                    background: var(--pf-bg);
+                    color: var(--pf-text);
+                }
+                .pf-watermark {
+                    position: absolute;
+                    top: 1rem;
+                    right: -1rem;
+                    font-family: 'Playfair Display', Georgia, serif;
+                    font-style: italic;
+                    font-size: clamp(6rem, 18vw, 16rem);
+                    line-height: 1;
+                    color: rgba(255, 255, 255, .04);
+                    pointer-events: none;
+                    user-select: none;
+                    white-space: nowrap;
+                }
+                .pf-eyebrow {
+                    display: inline-block;
+                    margin-bottom: 1rem;
+                    font-size: .75rem;
+                    letter-spacing: .28em;
+                    text-transform: uppercase;
+                    color: var(--pf-accent);
+                }
+                .pf-heading {
+                    font-family: 'Playfair Display', Georgia, serif;
+                    font-weight: 400;
+                    font-size: clamp(2.4rem, 5vw, 4rem);
+                    line-height: 1.1;
+                    margin: 0;
+                    color: var(--pf-text);
+                }
+                .pf-heading em { font-style: italic; color: var(--pf-accent); }
+                .pf-intro { color: var(--pf-muted); line-height: 1.8; margin: 0; }
+
+                /* label sub-bagian */
+                .pf-label {
+                    display: flex;
+                    align-items: center;
+                    gap: 1rem;
+                    margin: 5rem 0 2rem;
+                    font-size: .75rem;
+                    letter-spacing: .28em;
+                    text-transform: uppercase;
+                    color: var(--pf-muted);
+                }
+                .pf-label::after { content: ""; flex: 1; height: 1px; background: var(--pf-line); }
+                .pf-label b { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-weight: 400; font-size: 1.1rem; letter-spacing: 0; color: var(--pf-accent); }
+
+                /* statistik singkat */
+                .pf-stats { display: flex; flex-wrap: wrap; gap: 2.5rem; margin-top: 3rem; }
+                .pf-stat strong { display: block; font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: 2.4rem; line-height: 1; color: var(--pf-text); }
+                .pf-stat span { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--pf-muted); }
+
+                /* galeri: 12 sel = 4 / 3 / 2 kolom tanpa sel kosong */
+                .pf-grid {
+                    display: grid;
+                    grid-template-columns: repeat(4, 1fr);
+                    gap: 1.25rem;
+                }
+                .pf-item {
+                    position: relative;
+                    margin: 0;
+                    overflow: hidden;
+                    aspect-ratio: 3 / 4;
+                    background: linear-gradient(160deg, #26231f, #121110);
+                }
+                .pf-item img {
+                    position: absolute; inset: 0;
+                    width: 100%; height: 100%;
+                    object-fit: cover;
+                    transition: transform .8s cubic-bezier(.2, .7, .2, 1);
+                }
+                .pf-item:hover img { transform: scale(1.05); }
+                .pf-ph {
+                    position: absolute; inset: 0;
+                    display: flex; align-items: center; justify-content: center;
+                    font-family: 'Playfair Display', Georgia, serif;
+                    font-style: italic;
+                    font-size: 4rem;
+                    color: rgba(255, 255, 255, .12);
+                }
+                .pf-item figcaption {
+                    position: absolute; left: 0; right: 0; bottom: 0;
+                    padding: 3rem 1.2rem 1.1rem;
+                    color: #fff;
+                    background: linear-gradient(to top, rgba(0, 0, 0, .88), rgba(0, 0, 0, 0));
+                    transform: translateY(.5rem);
+                    transition: transform .5s ease;
+                }
+                .pf-item:hover figcaption { transform: none; }
+                .pf-no { font-size: .7rem; letter-spacing: .24em; color: var(--pf-accent); }
+                .pf-item h4 { margin: .2rem 0 .1rem; font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: 1.2rem; line-height: 1.25; color: #fff; }
+                .pf-cat { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: rgba(255, 255, 255, .7); }
+
+                /* kotak ajakan di akhir galeri */
+                .pf-cta {
+                    display: flex; flex-direction: column; justify-content: flex-end;
+                    padding: 1.6rem;
+                    background: transparent;
+                    border: 1px solid var(--pf-line);
+                    color: var(--pf-text);
+                    text-decoration: none;
+                    transition: border-color .4s ease, background .4s ease;
+                }
+                .pf-cta:hover { border-color: var(--pf-accent); background: rgba(217, 199, 163, .06); color: var(--pf-text); }
+                .pf-cta h4 { font-size: 1.5rem; margin-bottom: .6rem; }
+                .pf-cta p { color: var(--pf-muted); font-size: .9rem; line-height: 1.6; margin: 0 0 1.2rem; }
+                .pf-cta .pf-arrow { font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; color: var(--pf-accent); }
+
+                /* deskripsi proyek */
+                .pf-project { display: grid; grid-template-columns: 5fr 6fr; gap: 4rem; align-items: center; }
+                .pf-project .pf-item { aspect-ratio: 4 / 5; }
+                .pf-project h3 { font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; margin: 0 0 1.2rem; color: var(--pf-text); }
+                .pf-project h3 em { font-style: italic; color: var(--pf-accent); }
+                .pf-project p { color: var(--pf-muted); line-height: 1.85; }
+                .pf-details { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem 2rem; margin: 2rem 0; padding: 1.5rem 0; border-top: 1px solid var(--pf-line); border-bottom: 1px solid var(--pf-line); }
+                .pf-details dt { font-size: .7rem; letter-spacing: .22em; text-transform: uppercase; color: var(--pf-muted); font-weight: 600; }
+                .pf-details dd { margin: .2rem 0 0; font-family: 'Playfair Display', Georgia, serif; font-size: 1.1rem; color: var(--pf-text); }
+                .pf-steps { list-style: none; padding: 0; margin: 0 0 2rem; display: grid; gap: 1rem; }
+                .pf-steps li { display: grid; grid-template-columns: 3rem 1fr; align-items: baseline; }
+                .pf-steps .n { font-family: 'Playfair Display', Georgia, serif; font-style: italic; color: var(--pf-accent); }
+                .pf-steps strong { font-weight: 600; color: var(--pf-text); }
+                .pf-steps span.d { color: var(--pf-muted); }
+                .pf-link { display: inline-flex; align-items: center; gap: .5rem; color: var(--pf-text); text-decoration: none; font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; padding-bottom: .3rem; border-bottom: 1px solid var(--pf-accent); transition: gap .3s ease, color .3s ease; }
+                .pf-link:hover { color: var(--pf-accent); gap: .9rem; }
+
+                @media (max-width: 991.98px) {
+                    .pf { padding: 4rem 0; }
+                    .pf-grid { grid-template-columns: repeat(3, 1fr); }
+                    .pf-project { grid-template-columns: 1fr; gap: 2.5rem; }
+                }
+                @media (max-width: 575.98px) {
+                    .pf-grid { grid-template-columns: repeat(2, 1fr); gap: .8rem; }
+                    .pf-item figcaption { padding: 2rem .8rem .8rem; }
+                    .pf-item h4 { font-size: 1rem; }
+                    .pf-cta { padding: 1rem; }
+                    .pf-cta h4 { font-size: 1.1rem; }
+                    .pf-cta p { display: none; }
+                    .pf-details { grid-template-columns: 1fr; }
+                }
+                @media (prefers-reduced-motion: reduce) {
+                    .pf-item img, .pf-item figcaption, .pf-link, .pf-cta { transition: none; }
+                }
+            </style>
+
+            <span class="pf-watermark" aria-hidden="true">Portfolio</span>
+
+            <div class="container position-relative">
+
+                <!-- Halaman portofolio (pembuka) -->
+                <div class="row">
+                    <div class="col-lg-7">
+                        <span class="pf-eyebrow">Portofolio &amp; Karya</span>
+                        <h2 class="pf-heading"><em>Karya</em> Kami</h2>
+                    </div>
+                    <div class="col-lg-5 d-flex align-items-end mt-4 mt-lg-0">
+                        <p class="pf-intro">Setiap koleksi lahir dari sketsa, bahan pilihan, dan jahitan yang teliti. Berikut jejak karya yang pernah kami kerjakan, dari busana harian hingga pesanan khusus.</p>
+                    </div>
+                </div>
+
+                <div class="pf-stats">
+                    <div class="pf-stat"><strong>120+</strong><span>Busana dibuat</span></div>
+                    <div class="pf-stat"><strong>48</strong><span>Klien puas</span></div>
+                    <div class="pf-stat"><strong>6</strong><span>Koleksi musiman</span></div>
+                </div>
+
+                <!-- Galeri hasil karya -->
+                <div id="galeri" class="pf-label"><b>I.</b> Galeri Hasil Karya</div>
+
+                <div class="pf-grid">
+                    <figure class="pf-item">
+                        <span class="pf-ph" aria-hidden="true">01</span>
+                        <img src="assets/img/portfolio/linen_blazer.jpg" data-base="assets/img/portfolio/linen_blazer" alt="Linen Blazer" loading="lazy">
+                        <figcaption><span class="pf-no">01</span><h4>Linen Blazer</h4><span class="pf-cat">Outerwear</span></figcaption>
+                    </figure>
+                    <figure class="pf-item">
+                        <span class="pf-ph" aria-hidden="true">02</span>
+                        <img src="assets/img/portfolio/slip_dress_satin.jpg" data-base="assets/img/portfolio/slip_dress_satin" alt="Slip Dress Satin" loading="lazy">
+                        <figcaption><span class="pf-no">02</span><h4>Slip Dress Satin</h4><span class="pf-cat">Dress</span></figcaption>
+                    </figure>
+                    <figure class="pf-item">
+                        <span class="pf-ph" aria-hidden="true">03</span>
+                        <img src="assets/img/portfolio/kebaya_modern.jpg" data-base="assets/img/portfolio/kebaya_modern" alt="Kebaya Modern" loading="lazy">
+                        <figcaption><span class="pf-no">03</span><h4>Kebaya Modern</h4><span class="pf-cat">Tradisional Kontemporer</span></figcaption>
+                    </figure>
+                    <figure class="pf-item">
+                        <span class="pf-ph" aria-hidden="true">04</span>
+                        <img src="assets/img/portfolio/kemeja_oversize.jpg" data-base="assets/img/portfolio/kemeja_oversize" alt="Kemeja Oversize" loading="lazy">
+                        <figcaption><span class="pf-no">04</span><h4>Kemeja Oversize</h4><span class="pf-cat">Atasan</span></figcaption>
+                    </figure>
+                    <figure class="pf-item">
+                        <span class="pf-ph" aria-hidden="true">05</span>
+                        <img src="assets/img/portfolio/rok_plisket.jpg" data-base="assets/img/portfolio/rok_plisket" alt="Rok Plisket" loading="lazy">
+                        <figcaption><span class="pf-no">05</span><h4>Rok Plisket</h4><span class="pf-cat">Bawahan</span></figcaption>
+                    </figure>
+                    <figure class="pf-item">
+                        <span class="pf-ph" aria-hidden="true">06</span>
+                        <img src="assets/img/portfolio/set_tenun_lurik.jpg" data-base="assets/img/portfolio/set_tenun_lurik" alt="Set Tenun Lurik" loading="lazy">
+                        <figcaption><span class="pf-no">06</span><h4>Set Tenun Lurik</h4><span class="pf-cat">Busana Etnik</span></figcaption>
+                    </figure>
+                    <figure class="pf-item">
+                        <span class="pf-ph" aria-hidden="true">07</span>
+                        <img src="assets/img/portfolio/urban_casual_collection.jpg" data-base="assets/img/portfolio/urban_casual_collection" alt="Urban Casual Collection" loading="lazy">
+                        <figcaption><span class="pf-no">07</span><h4>Urban Casual Collection</h4><span class="pf-cat">Casual Fashion</span></figcaption>
+                    </figure>
+                    <figure class="pf-item">
+                        <span class="pf-ph" aria-hidden="true">08</span>
+                        <img src="assets/img/portfolio/elegant_wear_collection.jpg" data-base="assets/img/portfolio/elegant_wear_collection" alt="Elegant Wear Collection" loading="lazy">
+                        <figcaption><span class="pf-no">08</span><h4>Elegant Wear Collection</h4><span class="pf-cat">Formal Fashion</span></figcaption>
+                    </figure>
+                    <figure class="pf-item">
+                        <span class="pf-ph" aria-hidden="true">09</span>
+                        <img src="assets/img/portfolio/modern_streetwear.jpg" data-base="assets/img/portfolio/modern_streetwear" alt="Modern Streetwear" loading="lazy">
+                        <figcaption><span class="pf-no">09</span><h4>Modern Streetwear</h4><span class="pf-cat">Streetwear</span></figcaption>
+                    </figure>
+                    <figure class="pf-item">
+                        <span class="pf-ph" aria-hidden="true">10</span>
+                        <img src="assets/img/portfolio/modest_fashion_collection.jpg" data-base="assets/img/portfolio/modest_fashion_collection" alt="Modest Fashion Collection" loading="lazy">
+                        <figcaption><span class="pf-no">10</span><h4>Modest Fashion Collection</h4><span class="pf-cat">Modest Fashion</span></figcaption>
+                    </figure>
+                    <figure class="pf-item">
+                        <span class="pf-ph" aria-hidden="true">11</span>
+                        <img src="assets/img/portfolio/fashion_accessories.jpg" data-base="assets/img/portfolio/fashion_accessories" alt="Fashion Accessories" loading="lazy">
+                        <figcaption><span class="pf-no">11</span><h4>Fashion Accessories</h4><span class="pf-cat">Accessories</span></figcaption>
+                    </figure>
+                    <a href="#contact" class="pf-item pf-cta">
+                        <h4>Punya Desain Sendiri?</h4>
+                        <p>Konsultasikan busana pesanan khusus Anda bersama kami.</p>
+                        <span class="pf-arrow">Pesan Sekarang <i class="bi bi-arrow-right"></i></span>
+                    </a>
+                </div>
+
+                <!-- Deskripsi proyek -->
+                <div id="deskripsi-proyek" class="pf-label"><b>II.</b> Deskripsi Proyek</div>
+
+                <div class="pf-project">
+                    <figure class="pf-item mb-0">
+                        <span class="pf-ph" aria-hidden="true">Senja</span>
+                        <img src="assets/img/portfolio/koleksi_senja_linen.jpg" data-base="assets/img/portfolio/koleksi_senja_linen" alt="Koleksi Senja Linen" loading="lazy">
+                    </figure>
+
+                    <div>
+                        <span class="pf-eyebrow">Proyek Unggulan</span>
+                        <h3>Koleksi <em>Senja</em> Linen</h3>
+                        <p>Koleksi kapsul berisi sepuluh busana berbahan linen dan katun pilihan dengan palet warna tanah. Konsepnya sederhana: siluet longgar yang nyaman dipakai seharian, tetapi tetap rapi untuk acara semi-formal. Setiap potongan dikerjakan dalam jumlah terbatas agar kualitas jahitan terjaga.</p>
+
+                        <dl class="pf-details">
+                            <div><dt>Klien</dt><dd>Atelier</dd></div>
+                            <div><dt>Tahun</dt><dd>2026</dd></div>
+                            <div><dt>Kategori</dt><dd>Ready-to-wear</dd></div>
+                            <div><dt>Peran</dt><dd>Desain &amp; Produksi</dd></div>
+                        </dl>
+
+                        <ol class="pf-steps">
+                            <li><span class="n">01</span><div><strong>Riset &amp; Sketsa.</strong> <span class="d">Menentukan tema, palet warna, dan siluet.</span></div></li>
+                            <li><span class="n">02</span><div><strong>Pemilihan Bahan.</strong> <span class="d">Uji kain, tekstur, dan ketahanan cuci.</span></div></li>
+                            <li><span class="n">03</span><div><strong>Produksi &amp; Finishing.</strong> <span class="d">Potong, jahit, dan kontrol kualitas satu per satu.</span></div></li>
+                        </ol>
+
+                        <a href="#contact" class="pf-link">Pesan Serupa <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Foto: coba .jpg dulu, lalu .jpeg/.png/.webp bila ekstensi file berbeda -->
+            <script>
+                (function () {
+                    var exts = ['jpg', 'jpeg', 'png', 'webp', 'jfif', 'avif'];
+                    document.querySelectorAll('#portfolio img[data-base]').forEach(function (img) {
+                        var i = 0;
+                        function next() {
+                            i++;
+                            if (i < exts.length) {
+                                img.src = img.getAttribute('data-base') + '.' + exts[i];
+                            } else {
+                                img.removeEventListener('error', next);
+                                img.style.display = 'none';
+                            }
+                        }
+                        img.addEventListener('error', next);
+                        if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) next();
+                    });
+                })();
+            </script>
+        </section>
+
+        <section id="about" class="about-section">
+            <div class="container">
+                <!-- Profil Tim Lengkap (4 Anggota) -->
+                <div class="row team-header-row">
+                    <div class="col-12">
+                        <span class="abt-eyebrow">Tim Kreatif &amp; Pengembang</span>
+                        <h2 class="abt-heading">
+                            <em>Profil</em>
+                            <strong>TIM KAMI</strong>
+                        </h2>
+                    </div>
+                </div>
+                <div class="row">
+                    <!-- 1. Patih -->
+                    <div class="col-md-6">
+                        <article class="abt-item">
+                            <span class="abt-num">01</span>
+                            <h3 class="abt-title">Fatih</h3>
+                            <span class="abt-role">Home &amp; Hero Section</span>
+                            <p class="abt-text">
+                                Merancang halaman utama, tampilan hero section, judul, deskripsi pembuka, serta tombol navigasi utama website.
+                            </p>
+                        </article>
+                    </div>
+                    <!-- 2. Parid -->
+                    <div class="col-md-6">
+                        <article class="abt-item">
+                            <span class="abt-num">02</span>
+                            <h3 class="abt-title">Farid</h3>
+                            <span class="abt-role">Services &amp; Offerings</span>
+                            <p class="abt-text">
+                                Menyusun halaman layanan atelier, daftar koleksi, dan deskripsi lengkap setiap layanan fitting maupun janji temu.
+                            </p>
+                        </article>
+                    </div>
+                    <!-- 3. Pian -->
+                    <div class="col-md-6">
+                        <article class="abt-item">
+                            <span class="abt-num">03</span>
+                            <h3 class="abt-title">Avian</h3>
+                            <span class="abt-role">About &amp; Team Profile</span>
+                            <p class="abt-text">
+                                Mengembangkan halaman About, menyusun deskripsi visi website, serta menampilkan profil lengkap anggota tim pengembang.
+                            </p>
+                        </article>
+                    </div>
+                    <!-- 4. Kai -->
+                    <div class="col-md-6">
+                        <article class="abt-item">
+                            <span class="abt-num">04</span>
+                            <h3 class="abt-title">Kairi</h3>
+                            <span class="abt-role">Portfolio &amp; Gallery</span>
+                            <p class="abt-text">
+                                Mengelola halaman Portfolio, menyusun galeri hasil karya busana, dan menuliskan deskripsi setiap proyek yang dikerjakan.
+                            </p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="sp-contact">
+            <div class="container">
+                <div class="row gy-4 align-items-start">
+                    <div class="col-lg-5">
+                        <span class="abt-eyebrow">Hubungi Kami</span>
+                        <h2 class="sp-contact-title">Ngobrol soal <em>gaya</em> lo.</h2>
+                        <p class="mt-3" style="color: var(--sp-muted); line-height: 1.8;">Butuh fitting, janji temu, atau rekomendasi koleksi? Tim STOREPAHALA siap bantu.</p>
+                    </div>
+                    <div class="col-lg-7">
+                        <div class="row g-4">
+                            <div class="col-sm-6">
+                                <div class="sp-contact-item"><strong>Alamat</strong><span>Bandar Lampung, Lampung</span></div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="sp-contact-item"><strong>WhatsApp</strong><span>+62 813-7778-3334</span></div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="sp-contact-item"><strong>Email</strong><span>pustaka.koding@gmail.com</span></div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="sp-contact-item"><strong>Jam Buka</strong><span>Senin - Sabtu, 09.00 - 16.00</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Footer -->
+    <footer class="footer mt-auto py-4">
+        <div class="container">
+            <div class="d-flex flex-column flex-md-row align-items-center justify-content-between">
+                <div class="copyright text-center text-md-start mb-2 mb-md-0">
+                    &copy; 2026 - <a href="https://pustakakoding.com/" target="_blank" class="fw-bolder">Store Pahala</a>. All rights reserved.
+                </div>
+                <div class="link ms-md-auto">
+                    <a href="https://pustakakoding.com/" target="_blank">Terms &amp; Conditions</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <div class="modal fade sp-admin-modal" id="spProductOrderModal" tabindex="-1" aria-labelledby="spProductOrderTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="spProductOrderTitle">Pesan Produk</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                </div>
+                <form id="spProductOrderForm">
+                    <div class="modal-body sp-admin-form">
+                        <p class="mb-3" id="spOrderProductName"></p>
+                        <label class="form-label" for="spOrderQty">Jumlah</label>
+                        <input type="number" class="form-control" id="spOrderQty" min="1" value="1" required>
+                        <div class="form-text text-muted">Harga dihitung otomatis oleh backend dari data produk.</div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn sp-login-btn" id="spOrderProductSubmit">Kirim Pesanan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade sp-admin-modal" id="spServiceOrderModal" tabindex="-1" aria-labelledby="spServiceOrderTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="spServiceOrderTitle">Order Layanan</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                </div>
+                <form id="spServiceOrderForm">
+                    <div class="modal-body sp-admin-form">
+                        <div class="mb-3">
+                            <label class="form-label" for="spServiceType">Jenis Layanan</label>
+                            <select class="form-select" id="spServiceType" required>
+                                <option value="Fitting">Fitting</option>
+                                <option value="Appointment">Appointment</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="spServiceName">Nama Pemesan</label>
+                            <input type="text" class="form-control" id="spServiceName" maxlength="120" required>
+                        </div>
+                        <div class="mb-1">
+                            <label class="form-label" for="spServiceNotes">Catatan</label>
+                            <textarea class="form-control" id="spServiceNotes" rows="3" maxlength="500"></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn sp-login-btn" id="spOrderServiceSubmit">Kirim Order</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- GSAP & Smooth Scroll -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/ScrollToPlugin.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
+
+    <!-- Popper and Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js" integrity="sha384-oBqDVmMz9ATKxIep9tiCxS/Z9fNfEXiDAYTujMAeBAsjFuCZSmKbSSUnQlmh/jp3" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.min.js" integrity="sha384-cuYeSxntonz0PPNlHhBs68uyIAVpIIOZZ5JqeqvYYIcEL727kskC66kF92t6Xl2V" crossorigin="anonymous"></script>
+
+    <script src="assets/js/products.js"></script>
+    <script src="assets/js/home.js"></script>
+    <script>
+        (function () {
+            var alertBox = document.getElementById("spStoreAlert");
+            var productModal = new bootstrap.Modal(document.getElementById("spProductOrderModal"));
+            var serviceModal = new bootstrap.Modal(document.getElementById("spServiceOrderModal"));
+            var productForm = document.getElementById("spProductOrderForm");
+            var serviceForm = document.getElementById("spServiceOrderForm");
+            var productSubmit = document.getElementById("spOrderProductSubmit");
+            var serviceSubmit = document.getElementById("spOrderServiceSubmit");
+            var orderItemId = null;
+
+            function showAlert(message, success) {
+                alertBox.textContent = message;
+                alertBox.className = "alert " + (success ? "alert-success" : "alert-danger");
+                alertBox.classList.remove("d-none");
+                window.setTimeout(function () {
+                    alertBox.classList.add("d-none");
+                }, 5000);
+            }
+
+            document.addEventListener("click", function (event) {
+                var orderButton = event.target.closest(".sp-order-btn");
+                if (orderButton) {
+                    orderItemId = Number(orderButton.getAttribute("data-id"));
+                    document.getElementById("spOrderProductName").textContent = orderButton.getAttribute("data-name") || "Produk STOREPAHALA";
+                    document.getElementById("spOrderQty").value = 1;
+                    productModal.show();
+                    return;
+                }
+
+                var serviceButton = event.target.closest(".sp-service-btn");
+                if (serviceButton) {
+                    document.getElementById("spServiceType").value = serviceButton.getAttribute("data-service") || "Fitting";
+                    serviceForm.reset();
+                    document.getElementById("spServiceType").value = serviceButton.getAttribute("data-service") || "Fitting";
+                    serviceModal.show();
+                }
+            });
+
+            productForm.addEventListener("submit", function (event) {
+                event.preventDefault();
+                var qty = Number(document.getElementById("spOrderQty").value);
+                if (!orderItemId || !Number.isInteger(qty) || qty < 1) {
+                    showAlert("Jumlah produk harus minimal 1.", false);
+                    return;
+                }
+                productSubmit.disabled = true;
+                window.SPApi.createProductOrder({ item_id: orderItemId, qty: qty })
+                    .then(function () {
+                        productModal.hide();
+                        showAlert("Pesanan produk berhasil dikirim.", true);
+                    })
+                    .catch(function (error) {
+                        showAlert(error.message, false);
+                    })
+                    .then(function () {
+                        productSubmit.disabled = false;
+                    });
+            });
+
+            serviceForm.addEventListener("submit", function (event) {
+                event.preventDefault();
+                var payload = {
+                    service_type: document.getElementById("spServiceType").value,
+                    customer_name: document.getElementById("spServiceName").value.trim(),
+                    notes: document.getElementById("spServiceNotes").value.trim()
+                };
+                if (!payload.customer_name) {
+                    showAlert("Nama pemesan wajib diisi.", false);
+                    return;
+                }
+                serviceSubmit.disabled = true;
+                window.SPApi.createServiceOrder(payload)
+                    .then(function () {
+                        serviceModal.hide();
+                        showAlert("Order layanan berhasil dikirim.", true);
+                    })
+                    .catch(function (error) {
+                        showAlert(error.message, false);
+                    })
+                    .then(function () {
+                        serviceSubmit.disabled = false;
+                    });
+            });
+
+            document.getElementById("spLogout").addEventListener("click", function () {
+                window.SPApi.logout();
+                window.location.href = "login.html";
+            });
+
+            window.SPApi.requireSession().then(function (user) {
+                if (!user) return;
+                document.getElementById("spUserInfo").textContent = "Halo, " + user.username;
+            });
+        })();
+    </script>
+</body>
+</html>

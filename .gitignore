@@ -1,0 +1,7 @@
+env/
+__pycache__/
+node_modules/
+.next/
+.env.local
+server.log
+server.log.err
