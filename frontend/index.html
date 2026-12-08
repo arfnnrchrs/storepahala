@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="h-100">
+<html lang="id" class="h-100">
 <head>
     <!-- Required meta tags -->
     <meta charset="utf-8">
@@ -28,6 +28,12 @@
     <!-- Custom Style -->
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/home.css">
+    <link rel="stylesheet" href="assets/css/about.css">
+    <link rel="stylesheet" href="assets/css/app.css">
+    <script src="assets/js/api.js"></script>
+    <script>
+        window.SPApi.requireLogin();
+    </script>
 </head>
 
 <body id="home" class="d-flex flex-column h-100">
@@ -56,14 +62,10 @@
                     </li>
                 </ul>
                 <!-- Actions -->
-                <div class="sp-nav-actions d-flex align-items-center">
-                    <button class="sp-icon-btn me-2" type="button" aria-label="Cari">
-                        <i class="bi bi-search"></i>
-                    </button>
-                    <button class="sp-icon-btn" type="button" aria-label="Keranjang belanja">
-                        <i class="bi bi-bag"></i>
-                        <span class="sp-cart-count">0</span>
-                    </button>
+                <div class="sp-nav-actions d-flex align-items-center gap-2">
+                    <span class="small text-muted d-none d-lg-inline" id="spUserInfo"></span>
+                    <a href="admin.html" class="btn btn-sm btn-outline-light"><i class="bi bi-speedometer2"></i> Admin</a>
+                    <button type="button" class="btn btn-sm btn-light" id="spLogout"><i class="bi bi-box-arrow-right"></i> Keluar</button>
                 </div>
             </div>
         </div>
@@ -71,6 +73,10 @@
 
     <!-- Main Content -->
     <main class="flex-shrink-0">
+        <div class="container pt-5 mt-4">
+            <div id="spStoreAlert" class="alert d-none" role="alert"></div>
+        </div>
+
         <!-- Heroes -->
         <section class="sp-hero">
             <div class="container">
@@ -107,64 +113,66 @@
                     </div>
                     <a href="#portfolio" class="sp-link-all">Lihat Semua <span><i class="bi bi-arrow-up-right"></i></span></a>
                 </div>
-                <div class="row g-4 sp-product-grid">
+                <div class="row g-4 sp-product-grid" id="spProductGrid">
                     <div class="col-6 col-lg-3 sp-product">
-                        <a href="#portfolio" class="sp-product-link">
+                        <div class="sp-product-link">
                             <div class="sp-product-media">
-                            <img src="assets/img/collection-1.jpg" alt="Kaos Putih OOTD Clean" loading="lazy">
-                            <span class="sp-product-hover"><i class="bi bi-arrow-up-right"></i></span>
-                        </div>
-                        <div class="sp-product-info">
-                            <span class="sp-product-cat">Wajib Ada di Lemari</span>
-                            <h3 class="sp-product-name">Kaos Putih OOTD Clean</h3>
-                            <span class="sp-product-price">Rp 499.000</span>
+                                <img src="assets/img/collection-1.jpg" alt="Kaos Putih OOTD Clean" loading="lazy">
+                                <span class="sp-product-hover"><i class="bi bi-arrow-up-right"></i></span>
                             </div>
-                        </a>
+                            <div class="sp-product-info">
+                                <span class="sp-product-cat">Wajib Ada di Lemari</span>
+                                <h3 class="sp-product-name">Kaos Putih OOTD Clean</h3>
+                                <span class="sp-product-price">Rp 499.000</span>
+                                <button type="button" class="btn btn-sm btn-dark sp-product-order sp-order-btn" data-id="1" data-name="Kaos Putih OOTD Clean">Pesan</button>
+                            </div>
+                        </div>
                     </div>
                     <div class="col-6 col-lg-3 sp-product">
-                        <a href="#portfolio" class="sp-product-link">
+                        <div class="sp-product-link">
                             <div class="sp-product-media">
-                            <img src="assets/img/collection-2.jpg" alt="Kaos Coklat Boxy Fit" loading="lazy">
-                            <span class="sp-product-hover"><i class="bi bi-arrow-up-right"></i></span>
-                        </div>
-                        <div class="sp-product-info">
-                            <span class="sp-product-cat">Oversize Vibes</span>
-                            <h3 class="sp-product-name">Kaos Coklat Boxy Fit</h3>
-                            <span class="sp-product-price">Rp 299.000</span>
+                                <img src="assets/img/collection-2.jpg" alt="Kaos Coklat Boxy Fit" loading="lazy">
+                                <span class="sp-product-hover"><i class="bi bi-arrow-up-right"></i></span>
                             </div>
-                        </a>
+                            <div class="sp-product-info">
+                                <span class="sp-product-cat">Oversize Vibes</span>
+                                <h3 class="sp-product-name">Kaos Coklat Boxy Fit</h3>
+                                <span class="sp-product-price">Rp 299.000</span>
+                                <button type="button" class="btn btn-sm btn-dark sp-product-order sp-order-btn" data-id="2" data-name="Kaos Coklat Boxy Fit">Pesan</button>
+                            </div>
+                        </div>
                     </div>
                     <div class="col-6 col-lg-3 sp-product">
-                        <a href="#portfolio" class="sp-product-link">
+                        <div class="sp-product-link">
                             <div class="sp-product-media">
-                            <img src="assets/img/collection-3.jpg" alt="Kaos Hitam Aesthetic Fit" loading="lazy">
-                            <span class="sp-product-hover"><i class="bi bi-arrow-up-right"></i></span>
-                        </div>
-                        <div class="sp-product-info">
-                            <span class="sp-product-cat">Street Drip</span>
-                            <h3 class="sp-product-name">Kaos Hitam Aesthetic Fit</h3>
-                            <span class="sp-product-price">Rp 349.000</span>
+                                <img src="assets/img/collection-3.jpg" alt="Kaos Hitam Aesthetic Fit" loading="lazy">
+                                <span class="sp-product-hover"><i class="bi bi-arrow-up-right"></i></span>
                             </div>
-                        </a>
+                            <div class="sp-product-info">
+                                <span class="sp-product-cat">Street Drip</span>
+                                <h3 class="sp-product-name">Kaos Hitam Aesthetic Fit</h3>
+                                <span class="sp-product-price">Rp 349.000</span>
+                                <button type="button" class="btn btn-sm btn-dark sp-product-order sp-order-btn" data-id="3" data-name="Kaos Hitam Aesthetic Fit">Pesan</button>
+                            </div>
+                        </div>
                     </div>
                     <div class="col-6 col-lg-3 sp-product">
-                        <a href="#portfolio" class="sp-product-link">
+                        <div class="sp-product-link">
                             <div class="sp-product-media">
-                            <img src="assets/img/collection-4.jpg" alt="Jaket Hitam Layering King" loading="lazy">
-                            <span class="sp-product-hover"><i class="bi bi-arrow-up-right"></i></span>
-                        </div>
-                        <div class="sp-product-info">
-                            <span class="sp-product-cat">Outer Pelapis</span>
-                            <h3 class="sp-product-name">Jaket Hitam Layering King</h3>
-                            <span class="sp-product-price">Rp 249.000</span>
+                                <img src="assets/img/collection-4.jpg" alt="Jaket Hitam Layering King" loading="lazy">
+                                <span class="sp-product-hover"><i class="bi bi-arrow-up-right"></i></span>
                             </div>
-                        </a>
+                            <div class="sp-product-info">
+                                <span class="sp-product-cat">Outer Pelapis</span>
+                                <h3 class="sp-product-name">Jaket Hitam Layering King</h3>
+                                <span class="sp-product-price">Rp 249.000</span>
+                                <button type="button" class="btn btn-sm btn-dark sp-product-order sp-order-btn" data-id="4" data-name="Jaket Hitam Layering King">Pesan</button>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
-
-        
 
         <!-- Services -->
         <section id="services" class="services-parallax">
@@ -195,7 +203,7 @@
                             <span class="svc-num">02</span>
                             <h3 class="svc-title">Book a Fitting</h3>
                             <p class="svc-text">Busana dipotong dan dijahit sesuai ukuran tubuh Anda. Pilih kain, tentukan setiap detail, dan nikmati potongan yang dibuat khusus untuk Anda.</p>
-                            <a href="#contact" class="svc-link">Jadwalkan Fitting <i class="bi bi-arrow-right"></i></a>
+                            <button type="button" class="svc-link sp-service-btn" data-service="Fitting">Jadwalkan Fitting <i class="bi bi-arrow-right"></i></button>
                         </article>
                     </div>
                     <div class="col-md-4">
@@ -203,14 +211,13 @@
                             <span class="svc-num">03</span>
                             <h3 class="svc-title">Make an Appointment</h3>
                             <p class="svc-text">Sesi pribadi untuk membangun lemari pakaian yang mencerminkan diri Anda, mulai dari busana utama hingga tampilan lengkap untuk setiap acara.</p>
-                            <a href="#contact" class="svc-link">Buat Janji Temu <i class="bi bi-arrow-right"></i></a>
+                            <button type="button" class="svc-link sp-service-btn" data-service="Appointment">Buat Janji Temu <i class="bi bi-arrow-right"></i></button>
                         </article>
                     </div>
                 </div>
             </div>
         </section>
         <!-- About -->
-       
 
         <!-- Portfolio -->
         <section id="portfolio" class="pf">
@@ -515,8 +522,7 @@
             </script>
         </section>
 
-       
-        <section id="contact" class="about-section">
+        <section id="about" class="about-section">
             <div class="container">
                 <!-- Profil Tim Lengkap (4 Anggota) -->
                 <div class="row team-header-row">
@@ -576,6 +582,34 @@
                 </div>
             </div>
         </section>
+
+        <section id="contact" class="sp-contact">
+            <div class="container">
+                <div class="row gy-4 align-items-start">
+                    <div class="col-lg-5">
+                        <span class="abt-eyebrow">Hubungi Kami</span>
+                        <h2 class="sp-contact-title">Ngobrol soal <em>gaya</em> lo.</h2>
+                        <p class="mt-3" style="color: var(--sp-muted); line-height: 1.8;">Butuh fitting, janji temu, atau rekomendasi koleksi? Tim STOREPAHALA siap bantu.</p>
+                    </div>
+                    <div class="col-lg-7">
+                        <div class="row g-4">
+                            <div class="col-sm-6">
+                                <div class="sp-contact-item"><strong>Alamat</strong><span>Bandar Lampung, Lampung</span></div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="sp-contact-item"><strong>WhatsApp</strong><span>+62 813-7778-3334</span></div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="sp-contact-item"><strong>Email</strong><span>pustaka.koding@gmail.com</span></div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="sp-contact-item"><strong>Jam Buka</strong><span>Senin - Sabtu, 09.00 - 16.00</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
     <!-- Footer -->
     <footer class="footer mt-auto py-4">
@@ -590,8 +624,170 @@
             </div>
         </div>
     </footer>
+    <div class="modal fade sp-admin-modal" id="spProductOrderModal" tabindex="-1" aria-labelledby="spProductOrderTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="spProductOrderTitle">Pesan Produk</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                </div>
+                <form id="spProductOrderForm">
+                    <div class="modal-body sp-admin-form">
+                        <p class="mb-3" id="spOrderProductName"></p>
+                        <label class="form-label" for="spOrderQty">Jumlah</label>
+                        <input type="number" class="form-control" id="spOrderQty" min="1" value="1" required>
+                        <div class="form-text text-muted">Harga dihitung otomatis oleh backend dari data produk.</div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn sp-login-btn" id="spOrderProductSubmit">Kirim Pesanan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade sp-admin-modal" id="spServiceOrderModal" tabindex="-1" aria-labelledby="spServiceOrderTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="spServiceOrderTitle">Order Layanan</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                </div>
+                <form id="spServiceOrderForm">
+                    <div class="modal-body sp-admin-form">
+                        <div class="mb-3">
+                            <label class="form-label" for="spServiceType">Jenis Layanan</label>
+                            <select class="form-select" id="spServiceType" required>
+                                <option value="Fitting">Fitting</option>
+                                <option value="Appointment">Appointment</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="spServiceName">Nama Pemesan</label>
+                            <input type="text" class="form-control" id="spServiceName" maxlength="120" required>
+                        </div>
+                        <div class="mb-1">
+                            <label class="form-label" for="spServiceNotes">Catatan</label>
+                            <textarea class="form-control" id="spServiceNotes" rows="3" maxlength="500"></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn sp-login-btn" id="spOrderServiceSubmit">Kirim Order</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- GSAP & Smooth Scroll -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/ScrollToPlugin.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
+
     <!-- Popper and Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js" integrity="sha384-oBqDVmMz9ATKxIep9tiCxS/Z9fNfEXiDAYTujMAeBAsjFuCZSmKbSSUnQlmh/jp3" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.min.js" integrity="sha384-cuYeSxntonz0PPNlHhBs68uyIAVpIIOZZ5JqeqvYYIcEL727kskC66kF92t6Xl2V" crossorigin="anonymous"></script>
+
+    <script src="assets/js/products.js"></script>
+    <script src="assets/js/home.js"></script>
+    <script>
+        (function () {
+            var alertBox = document.getElementById("spStoreAlert");
+            var productModal = new bootstrap.Modal(document.getElementById("spProductOrderModal"));
+            var serviceModal = new bootstrap.Modal(document.getElementById("spServiceOrderModal"));
+            var productForm = document.getElementById("spProductOrderForm");
+            var serviceForm = document.getElementById("spServiceOrderForm");
+            var productSubmit = document.getElementById("spOrderProductSubmit");
+            var serviceSubmit = document.getElementById("spOrderServiceSubmit");
+            var orderItemId = null;
+
+            function showAlert(message, success) {
+                alertBox.textContent = message;
+                alertBox.className = "alert " + (success ? "alert-success" : "alert-danger");
+                alertBox.classList.remove("d-none");
+                window.setTimeout(function () {
+                    alertBox.classList.add("d-none");
+                }, 5000);
+            }
+
+            document.addEventListener("click", function (event) {
+                var orderButton = event.target.closest(".sp-order-btn");
+                if (orderButton) {
+                    orderItemId = Number(orderButton.getAttribute("data-id"));
+                    document.getElementById("spOrderProductName").textContent = orderButton.getAttribute("data-name") || "Produk STOREPAHALA";
+                    document.getElementById("spOrderQty").value = 1;
+                    productModal.show();
+                    return;
+                }
+
+                var serviceButton = event.target.closest(".sp-service-btn");
+                if (serviceButton) {
+                    document.getElementById("spServiceType").value = serviceButton.getAttribute("data-service") || "Fitting";
+                    serviceForm.reset();
+                    document.getElementById("spServiceType").value = serviceButton.getAttribute("data-service") || "Fitting";
+                    serviceModal.show();
+                }
+            });
+
+            productForm.addEventListener("submit", function (event) {
+                event.preventDefault();
+                var qty = Number(document.getElementById("spOrderQty").value);
+                if (!orderItemId || !Number.isInteger(qty) || qty < 1) {
+                    showAlert("Jumlah produk harus minimal 1.", false);
+                    return;
+                }
+                productSubmit.disabled = true;
+                window.SPApi.createProductOrder({ item_id: orderItemId, qty: qty })
+                    .then(function () {
+                        productModal.hide();
+                        showAlert("Pesanan produk berhasil dikirim.", true);
+                    })
+                    .catch(function (error) {
+                        showAlert(error.message, false);
+                    })
+                    .then(function () {
+                        productSubmit.disabled = false;
+                    });
+            });
+
+            serviceForm.addEventListener("submit", function (event) {
+                event.preventDefault();
+                var payload = {
+                    service_type: document.getElementById("spServiceType").value,
+                    customer_name: document.getElementById("spServiceName").value.trim(),
+                    notes: document.getElementById("spServiceNotes").value.trim()
+                };
+                if (!payload.customer_name) {
+                    showAlert("Nama pemesan wajib diisi.", false);
+                    return;
+                }
+                serviceSubmit.disabled = true;
+                window.SPApi.createServiceOrder(payload)
+                    .then(function () {
+                        serviceModal.hide();
+                        showAlert("Order layanan berhasil dikirim.", true);
+                    })
+                    .catch(function (error) {
+                        showAlert(error.message, false);
+                    })
+                    .then(function () {
+                        serviceSubmit.disabled = false;
+                    });
+            });
+
+            document.getElementById("spLogout").addEventListener("click", function () {
+                window.SPApi.logout();
+                window.location.href = "login.html";
+            });
+
+            window.SPApi.requireSession().then(function (user) {
+                if (!user) return;
+                document.getElementById("spUserInfo").textContent = "Halo, " + user.username;
+            });
+        })();
+    </script>
 </body>
 </html>
